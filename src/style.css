@@ -1,0 +1,10 @@
+@font-face {
+    font-family: "LineSeed";
+    src: 
+        url("./fonts/LINESeedJP-Regular.woff") format("woff"),
+        url("./fonts/LINESeedJP-Regular.woff2") format("woff2");
+}
+
+body {
+    font-family: "LineSeed";
+}
