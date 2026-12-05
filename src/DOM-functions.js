@@ -5,6 +5,7 @@ import calendarIcon from "./graphic-assets/calendar.svg";
 import flagIcon from "./graphic-assets/flag.svg";
 import deleteIcon from "./graphic-assets/delete.svg";
 import archiveIcon from "./graphic-assets/archive.svg";
+import openIcon from "./graphic-assets/open-in-new.svg";
 import { splitTasks,countActiveTasks, priorityToLabel, priorityToClass, formatDate } from "./data-processor.js";
 
 /* ---------- Petits helpers ---------- */
@@ -129,12 +130,18 @@ function createProjectColumn(project) {
     const header = createElement("div", "project-title");
     header.append(createElement("p", null, project.title));
 
+    const wrapper = createElement("div", "grow-right");
+
+    const openButton = createIcon(openIcon, "mini-icon open-project");
+    openButton.title = "Open project";
+    wrapper.append(openButton);
+
     // Le projet par défaut n'est pas supprimable : pas de poubelle
     if (!project.isDefault) {
-        const wrapper = createElement("div", "grow-right");
         wrapper.append(createIcon(deleteIcon, "mini-icon delete-project"));
-        header.append(wrapper);
     }
+
+    header.append(wrapper);
 
     column.append(header);
     appendTasks(column, project, createMiniCard, true);

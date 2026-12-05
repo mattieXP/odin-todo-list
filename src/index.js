@@ -78,6 +78,11 @@ function onMenuClick(event) {
         return;
     }
 
+    if (event.target.closest("#burger-icon")) {
+    document.body.classList.toggle("sidebar-collapsed");
+    return;
+}
+
     const projectItem = event.target.closest("#projects-list li");
     if (projectItem) {
         currentView = projectItem.dataset.projectId;
@@ -106,14 +111,22 @@ function onContentClick(event) {
         return;
     }
 
-    // 2. Poubelle d'un projet
+    // 2. Ouverture d'un projet
+    if (event.target.closest(".open-project")) {
+    const column = event.target.closest("[data-project-id]");
+    currentView = column.dataset.projectId;
+    refresh();
+    return;
+}
+
+    // 3. Poubelle d'un projet
     if (event.target.closest(".delete-project")) {
         const column = event.target.closest("[data-project-id]");
         onDeleteProject(column.dataset.projectId);
         return;
     }
 
-    // 3. Clic ailleurs sur une task : ouvrir la dialog
+    // 4. Clic ailleurs sur une task : ouvrir la dialog
     const taskCard = event.target.closest("[data-task-id]");
     if (taskCard) {
         const projects = getProjects();

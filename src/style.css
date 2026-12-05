@@ -18,6 +18,7 @@ body {
     grid-template-columns: 300px 1fr;
     grid-template-rows: 100vh;
     margin: 0;
+    transition: grid-template-columns 200ms ease;
 }
 
 a {
@@ -40,6 +41,8 @@ a {
     display: grid;
     grid-template-rows: 90px repeat(4, 70px) 1fr 90px;
     align-items: first baseline;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 #menu-bar > div {
@@ -53,6 +56,34 @@ a {
 #projects-list > li:hover,
 .mini-icon:hover {
     cursor: pointer;
+}
+
+body.sidebar-collapsed {
+    grid-template-columns: 80px 1fr;
+}
+
+.sidebar-collapsed #menu-bar {
+    padding: 20px 10px;
+}
+
+.sidebar-collapsed #menu-bar > div {
+    justify-content: center;
+    padding: 13px 0px;
+}
+
+.sidebar-collapsed #menu-bar .grow-right {
+    justify-content: center;
+}
+
+/* Éléments masqués : textes, compteur, liste de projets, footer, avatar */
+.sidebar-collapsed #header > .icon,
+.sidebar-collapsed #header > h3,
+.sidebar-collapsed #menu-bar p,
+.sidebar-collapsed #project-nav h4,
+.sidebar-collapsed #inbox-counter,
+.sidebar-collapsed #projects-list,
+.sidebar-collapsed footer {
+    display: none;
 }
 
 #projects-list > li:hover {
@@ -125,6 +156,10 @@ footer {
     gap: 20px;
     align-content: start;
     overflow-y: auto;
+}
+
+.project-title .grow-right {
+    gap: 10px;
 }
 
 /* Vue projet : une seule colonne de cards détaillées */
@@ -303,6 +338,7 @@ dialog {
     padding: 20px;
     width: 400px;
     max-width: 90vw;
+    color-scheme: dark;
 }
 
 dialog::backdrop {
@@ -346,6 +382,10 @@ dialog select {
 
 dialog textarea {
     resize: vertical;
+}
+
+dialog input[type="date"] {
+    accent-color: #ff6973;
 }
 
 .dialog-buttons {
