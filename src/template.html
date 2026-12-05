@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To Do List</title>
-    <script src="./index.js" defer></script>
 </head>
 <body>
     <nav id="menu-bar">
@@ -21,7 +20,7 @@
         </div>
         <div id="add-task">
             <img class="mini-icon" src="./graphic-assets/add-circle.svg">
-            <p class="bold">Add Task</p>
+            <p>Add Task</p>
         </div>
         <div id="inbox">
             <img class="mini-icon" src="./graphic-assets/inbox.svg">
@@ -31,107 +30,64 @@
         <div id="project-nav" class="top-line">
             <h4>My Projects</h4>
             <div class="grow-right">
-                <img class="mini-icon" src="./graphic-assets/add-circle.svg">
+                <img id="add-project" class="mini-icon" src="./graphic-assets/add-circle.svg">
             </div>
         </div>
-        <ul id="projects-list">
-                <li>Project numero 1</li>
-                <li>Second project</li>
-                <li>Why not a third project with a too long title to see what's happening</li>
-                <li>And a finale one</li>
-        </ul>
+        <ul id="projects-list"></ul>
         <footer>
-            <p>Made bye MattieXP &copy; 2026</p>
+            <p>Made by MattieXP &copy; 2026</p>
             <p>From <a href="https://www.theodinproject.com/lessons/node-path-javascript-todo-list">The Odin Project</a> Exercises</p>
         </footer>
     </nav>
+
     <div id="dashboard-content">
         <h1 id="DOM-title">Dashboard</h1>
-        <div id="content" class="top-line">
-
-            <div class="project-card">
-                <div class="project-title">
-                    <p>Project numero 1</p>
-                    <div class="grow-right">
-                        <img class="mini-icon" src="./graphic-assets/delete.svg">
-                    </div>
-                </div>
-                <div class="task-mini-card">
-                    <div class="task-title">
-                        <input type="checkbox" id="task-one">
-                        <legend for="task-one">Task one</legend>
-                    </div>
-                    <div class="tags">
-                        <div class="date tag">
-                            <img class="extra-mini-icon" src="./graphic-assets/calendar.svg">
-                            <p>01-12-2026</p>
-                        </div>
-                        <div class="p-medium tag">
-                            <img class="extra-mini-icon" src="./graphic-assets/flag.svg">
-                            <p>Medium</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="task-mini-card">
-                    <div class="task-title">
-                        <input type="checkbox" id="task-two">
-                        <legend for="task-two">A second task to be done</legend>
-                    </div>
-                    <div class="tags">
-                        <div class="date tag">
-                            <img class="extra-mini-icon" src="./graphic-assets/calendar.svg">
-                            <p>14-12-2026</p>
-                        </div>
-                        <div class="p-high tag">
-                            <img class="extra-mini-icon" src="./graphic-assets/flag.svg">
-                            <p>High</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-title">
-                    <p>Second Project</p>
-                    <div class="grow-right">
-                        <img class="mini-icon" src="./graphic-assets/delete.svg">
-                    </div>
-                </div>
-                <div class="task-mini-card">
-                    <div class="task-title">
-                        <input type="checkbox" id="task-three">
-                        <legend for="task-three">Task three</legend>
-                    </div>
-                    <div class="tags">
-                        <div class="date tag">
-                            <img class="extra-mini-icon" src="./graphic-assets/calendar.svg">
-                            <p>01-12-2026</p>
-                        </div>
-                        <div class="p-low tag">
-                            <img class="extra-mini-icon" src="./graphic-assets/flag.svg">
-                            <p>Low</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="task-mini-card">
-                    <div class="task-title">
-                        <input type="checkbox" id="task-four">
-                        <legend for="task-four">A fourth task to be done</legend>
-                    </div>
-                    <div class="tags">
-                        <div class="date tag">
-                            <img class="extra-mini-icon" src="./graphic-assets/calendar.svg">
-                            <p>14-12-2026</p>
-                        </div>
-                        <div class="p-high tag">
-                            <img class="extra-mini-icon" src="./graphic-assets/flag.svg">
-                            <p>High</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+        <div id="content" class="top-line"></div>
     </div>
+
+    <dialog id="task-dialog">
+        <form id="task-form">
+            <div class="dialog-header">
+                <h2 id="task-dialog-title">New task</h2>
+                <img id="delete-task" class="mini-icon" src="./graphic-assets/delete.svg">
+            </div>
+            <label>Title
+                <input type="text" id="task-title-input" required>
+            </label>
+            <label>Description
+                <textarea id="task-description-input" rows="4"></textarea>
+            </label>
+            <label>Due date
+                <input type="date" id="task-date-input">
+            </label>
+            <label>Priority
+                <select id="task-priority-input">
+                    <option value="1">High</option>
+                    <option value="2" selected>Medium</option>
+                    <option value="3">Low</option>
+                </select>
+            </label>
+            <label>Project
+                <select id="task-project-input"></select>
+            </label>
+            <div class="dialog-buttons">
+                <button type="button" id="cancel-task">Cancel</button>
+                <button type="submit" class="primary-button">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="project-dialog">
+        <form id="project-form">
+            <h2>New project</h2>
+            <label>Project name
+                <input type="text" id="project-title-input" required>
+            </label>
+            <div class="dialog-buttons">
+                <button type="button" id="cancel-project">Cancel</button>
+                <button type="submit" class="primary-button">Add</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>

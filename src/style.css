@@ -1,14 +1,14 @@
 @font-face {
     font-family: "LineSeed";
     src: 
-        url("./fonts/LINESeedJP-Regular.woff") format("woff"),
-        url("./fonts/LINESeedJP-Regular.woff2") format("woff2");
+        url("./fonts/LINESeedJP-Regular.woff2") format("woff2"),
+        url("./fonts/LINESeedJP-Regular.woff") format("woff");
 }
 
 :root {
-    --dark: #1e1e1e;
-    --medium-dark: #262626;
-    --light-dark: #2d2d2d;
+    --dark-grey: #1e1e1e;
+    --medium-grey: #262626;
+    --light-grey: #2d2d2d;
 }
 
 body {
@@ -56,7 +56,7 @@ a {
 }
 
 #projects-list > li:hover {
-    background-color: var(--light-dark);
+    background-color: var(--light-grey);
     border-radius: 6px;
 }
 
@@ -74,7 +74,7 @@ a {
 }
 
 #inbox {
-    background-color: var(--light-dark);
+    background-color: var(--light-grey);
 }
 
 #projects-list {
@@ -88,16 +88,26 @@ ul {
   padding-left: 1.25rem;
 }
 
-ul li::marker {
-  content: "# ";
+#projects-list li {
+    display: flex;
+    gap: 6px;
+    padding-right: 10px;
+}
+
+#projects-list li::before {
+    content: "#";
+}
+
+.project-name {
+    flex-grow: 1;
 }
 
 .top-line {
-    border-top: 2px solid var(--light-dark);
+    border-top: 2px solid var(--light-grey);
 }
 
 #dashboard-content {
-    background-color: var(--dark);
+    background-color: var(--dark-grey);
     display: grid;
     grid-template-rows: 90px 1fr;
     padding: 20px 30px;
@@ -111,12 +121,19 @@ footer {
 #content {
     padding: 20px 0px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, 250px);
+    grid-template-columns: repeat(auto-fit, 300px);
     gap: 20px;
+    align-content: start;
+    overflow-y: auto;
+}
+
+/* Vue projet : une seule colonne de cards détaillées */
+#content.project-view {
+    grid-template-columns: minmax(0, 700px);
 }
 
 .project-card {
-    border: 2px solid var(--light-dark);
+    border: 2px solid var(--light-grey);
     border-radius: 6px;
     padding: 0px 10px;
 }
@@ -124,7 +141,7 @@ footer {
 .project-title, 
 .task-mini-card {
     padding-bottom: 16px;
-    border-bottom: 2px solid var(--light-dark);
+    border-bottom: 2px solid var(--light-grey);
     margin-bottom: 0px;
 }
 
@@ -134,9 +151,37 @@ footer {
 }
 
 .task-mini-card {
+    font-size: 14px;
     display: grid;
-    grid-template-rows: repeat(2 1fr);
+    grid-template-rows: repeat(2, 1fr);
     padding-top: 16px;
+}
+
+.task-mini-card:hover {
+    background-color: var(--light-grey);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Card détaillée de la vue projet */
+.task-card {
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 2px solid var(--light-grey);
+    border-radius: 6px;
+    padding: 16px 10px;
+}
+
+.task-card:hover {
+    background-color: var(--light-grey);
+    cursor: pointer;
+}
+
+.task-description {
+    margin: 0;
+    padding-left: 3px;
 }
 
 .task-title {
@@ -147,12 +192,30 @@ footer {
     padding-left: 3px;
 }
 
+.task-card .task-title {
+    margin-bottom: 0;
+}
+
+/* Task cochée (archivée) */
+.done .task-name {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Séparateur avant les tasks archivées */
+.archive-separator {
+    display: flex;
+    align-items: left;
+    gap: 10px;
+    padding: 16px 0px;
+}
+
 input[type="checkbox"] {
   /* Add if not using autoprefixer */
   -webkit-appearance: none;
   appearance: none;
   /* For iOS < 15 to remove gradient background */
-  background-color: var(--dark);
+  background-color: var(--dark-grey);
   /* Not removed via appearance */
   margin: 0;
   font: inherit;
@@ -215,4 +278,82 @@ input[type="checkbox"]:checked::before {
 
 .p-low {
     background-color: rgb(255 238 205 / 70%);
+}
+
+/* ---------- Dialogs ---------- */
+
+dialog {
+    background-color: var(--medium-grey);
+    color: #ffffff;
+    border: 2px solid var(--light-grey);
+    border-radius: 6px;
+    padding: 20px;
+    width: 400px;
+    max-width: 90vw;
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 60%);
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+dialog h2 {
+    margin: 0;
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+dialog label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+}
+
+dialog input,
+dialog textarea,
+dialog select {
+    font-family: inherit;
+    font-size: 14px;
+    color: #ffffff;
+    background-color: var(--dark-grey);
+    border: 2px solid var(--light-grey);
+    border-radius: 6px;
+    padding: 8px;
+}
+
+dialog textarea {
+    resize: vertical;
+}
+
+.dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+dialog button {
+    font-family: inherit;
+    font-size: 14px;
+    color: #ffffff;
+    background-color: transparent;
+    border: 2px solid var(--light-grey);
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+dialog button.primary-button {
+    background-color: #ff6973;
+    border-color: #ff6973;
+    font-weight: bold;
 }
