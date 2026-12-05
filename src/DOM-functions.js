@@ -174,6 +174,22 @@ export function renderProjectView(project) {
     appendTasks(content, project, createTaskCard, false);
 }
 
+export function startTitleEdit(currentTitle) {
+    const title = $("DOM-title");
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "title-input";
+    input.value = currentTitle;
+
+    title.textContent = "";
+    title.append(input);
+    input.focus();
+    input.select();
+
+    return input;
+}
+
 /* ---------- Dialog task (création, affichage, édition) ---------- */
 
 // task = null pour une création. selectedProjectId = projet présélectionné.

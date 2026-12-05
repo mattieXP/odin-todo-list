@@ -72,6 +72,19 @@ function saveProjects(projects) {
     saveJSON(dashboardToJSON(projects));
 }
 
+export function renameProject(projectId, newTitle) {
+    const cleanTitle = newTitle.trim();
+    if (!cleanTitle) return false;
+
+    const projects = getProjects();
+    const project = findProject(projects, projectId);
+    if (!project || project.isDefault) return false;
+
+    project.title = cleanTitle;
+    saveProjects(projects);
+    return true;
+}
+
 /* ---------- Recherche ---------- */
 
 export function findProject(projects, projectId) {

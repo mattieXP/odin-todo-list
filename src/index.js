@@ -15,6 +15,7 @@ import {
     toggleTaskDone,
     countActiveTasks,
     formFieldsToTaskData,
+    renameProject,
 } from "./data-processor.js";
 import {
     renderSidebar,
@@ -28,6 +29,7 @@ import {
     openProjectDialog,
     closeProjectDialog,
     readProjectForm,
+    startTitleEdit,
 } from "./DOM-functions.js";
 
 // "dashboard" ou l'id d'un projet
@@ -130,6 +132,32 @@ function onDeleteProject(projectId) {
     refresh();
 }
 
+function onTitleDoubleClick() {
+    if (currentView === "dashboard") return;
+
+    const project = findProject(getProjects(), currentView);
+    if (!project || project.isDefault) return;
+
+    const input = startTitleEdit(project.title);
+    let finished = false;
+
+    function finishEdit(shouldSave) {
+        if (finished) return;
+        finished = true;
+
+        if (shouldSave) {
+            renameProject(project.id, input.value);
+        }
+        refresh();
+    }
+
+    input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") finishEdit(true);
+        if (event.key === "Escape") finishEdit(false);
+    });
+    input.addEventListener("blur", () => finishEdit(true));
+}
+
 /* ---------- Handlers : dialogs ---------- */
 
 function onSaveTask(event) {
@@ -175,6 +203,7 @@ function init() {
     // Délégation : un seul listener pour la sidebar, un seul pour le contenu
     document.getElementById("menu-bar").addEventListener("click", onMenuClick);
     document.getElementById("content").addEventListener("click", onContentClick);
+    document.getElementById("DOM-title").addEventListener("dblclick", onTitleDoubleClick);
 
     // Dialog task
     document.getElementById("task-form").addEventListener("submit", onSaveTask);

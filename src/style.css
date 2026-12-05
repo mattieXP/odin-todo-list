@@ -128,6 +128,19 @@ footer {
 }
 
 /* Vue projet : une seule colonne de cards détaillées */
+.title-input {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #ff6973;
+    outline: none;
+    padding: 0;
+    width: 100%;
+}
+
 #content.project-view {
     grid-template-columns: minmax(0, 700px);
 }
